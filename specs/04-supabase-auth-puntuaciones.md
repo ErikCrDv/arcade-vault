@@ -1,6 +1,6 @@
 # SPEC 04 — Supabase: conexión
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-10
 > **Objetivo:** Dejar la app conectada al proyecto Supabase con `@supabase/ssr`, sin cambiar ningún comportamiento visible ni crear nada en la base de datos.
@@ -15,6 +15,7 @@
 - Variables `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, documentadas en `README.md` y `.env.template`.
 - `lib/supabase/client.ts` (navegador, `createBrowserClient`).
 - `lib/supabase/server.ts` (servidor con cookies, `createServerClient`).
+- Excluir `references/**` de ESLint en `eslint.config.mjs`.
 
 **Fuera de alcance (para specs futuras):**
 
@@ -38,11 +39,11 @@ Antes de escribir código, leer la guía de cookies en `node_modules/next/dist/d
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` y `npm run build` terminan sin errores.
-- [ ] `GET <URL>/auth/v1/settings` con la publishable key responde 200.
-- [ ] `.env.template` y `README.md` documentan las dos variables.
-- [ ] La `service_role` / secret key no aparece en el repositorio.
-- [ ] La app se ve y se comporta igual que antes.
+- [x] `npm run lint` y `npm run build` terminan sin errores.
+- [x] `GET <URL>/auth/v1/settings` con la publishable key responde 200.
+- [x] `.env.template` y `README.md` documentan las dos variables.
+- [x] La `service_role` / secret key no aparece en el repositorio.
+- [x] La app se ve y se comporta igual que antes.
 
 ---
 
@@ -50,4 +51,5 @@ Antes de escribir código, leer la guía de cookies en `node_modules/next/dist/d
 
 - **Sí:** separar la conexión del resto. Auth, tablas y puntuaciones quedan para una spec futura.
 - **Sí:** `@supabase/ssr` desde el inicio, para no reescribir los clientes al agregar auth.
+- **Sí:** excluir `references/**` del lint. Son plantillas de referencia, no código de la app, y sus errores impedían que `npm run lint` pasara.
 - **No:** `proxy.ts` todavía. Solo sirve para refrescar sesiones y aún no hay auth.

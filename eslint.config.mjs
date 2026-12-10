@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Plantillas y juegos de referencia: no son código de la app.
+    "references/**",
   ]),
 ]);
 
