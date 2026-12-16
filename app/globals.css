@@ -685,7 +685,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--green); box-shadow: 0 0 6px var(--green);
 }
 
-/* canvas de juegos reales: llena .crt-screen (4:3) sin deformarse */
+/* canvas de juegos reales: llena .crt-screen sin deformarse */
 .game-canvas {
   position: absolute; inset: 0;
   display: block;
