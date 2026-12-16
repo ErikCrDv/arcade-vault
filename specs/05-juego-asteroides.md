@@ -1,6 +1,6 @@
 # SPEC 05 — Primer juego real: Asteroides
 
-> **Estado:** APROBADO
+> **Estado:** IMPLEMENTADO
 > **Depende de:** SPEC 01, SPEC 04
 > **Fecha:** 2026-12-15
 > **Objetivo:** Portar a TypeScript el juego de `references/started-games/02-asteroids/` como una nueva entrada "ASTEROIDES" del catálogo, jugable de verdad en `/juegos/asteroides/jugar` dentro del marco CRT y con el HUD y el modal de fin de partida de la plataforma.
