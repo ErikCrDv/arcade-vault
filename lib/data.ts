@@ -111,6 +111,17 @@ export const GAMES: Game[] = [
     best: 24,
     plays: "4.2K",
   },
+  {
+    id: "asteroides",
+    title: "ASTEROIDES",
+    short: "Sobrevive al campo de asteroides y rómpelos en pedazos.",
+    long: "Tu nave flota en un espacio sin bordes: lo que sale por un lado reaparece por el otro. Rota, propulsa y dispara para partir cada roca en fragmentos más pequeños, recoge power-ups y sobrevive a oleadas cada vez más densas con solo tres vidas.",
+    cat: "SHOOTER",
+    cover: "cover-asteroides",
+    color: "cyan",
+    best: 0,
+    plays: "0",
+  },
 ];
 
 export const CATS: ("TODOS" | Category)[] = [

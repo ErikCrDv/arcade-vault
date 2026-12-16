@@ -4,8 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Game } from "@/lib/data";
 import { saveScore, useUser } from "@/lib/session";
+import {
+  AsteroidsCanvas,
+  type AsteroidsHandle,
+} from "@/components/games/asteroids-canvas";
 
-// Demo simulada: la puntuación sube sola, no hay juego real.
+// Juegos con motor real. El resto es una demo simulada: la puntuación sube sola.
+const REAL_ENGINES = new Set(["asteroides"]);
+
 export function GamePlayer({ game }: { game: Game }) {
   const { user } = useUser();
   const [score, setScore] = useState(0);
@@ -17,11 +23,13 @@ export function GamePlayer({ game }: { game: Game }) {
   const [typedName, setTypedName] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const scoreRef = useRef(0);
+  const engineRef = useRef<AsteroidsHandle>(null);
+  const real = REAL_ENGINES.has(game.id);
 
   const name = typedName ?? user?.name ?? "INVITADO";
 
   useEffect(() => {
-    if (over || paused) return;
+    if (real || over || paused) return;
     const t = setInterval(() => {
       const next = scoreRef.current + Math.floor(10 + Math.random() * 90);
       scoreRef.current = next;
@@ -29,9 +37,10 @@ export function GamePlayer({ game }: { game: Game }) {
       if (next % 2500 < 100) setLevel((l) => l + 1);
     }, 220);
     return () => clearInterval(t);
-  }, [over, paused]);
+  }, [real, over, paused]);
 
   const restart = () => {
+    engineRef.current?.restart();
     scoreRef.current = 0;
     setScore(0);
     setLives(3);
@@ -39,6 +48,11 @@ export function GamePlayer({ game }: { game: Game }) {
     setPaused(false);
     setOver(false);
     setSaved(false);
+  };
+
+  const handleEnd = () => {
+    if (real) engineRef.current?.end(); // el motor avisa con onGameOver
+    else setOver(true);
   };
 
   const handleSave = () => {
@@ -73,7 +87,7 @@ export function GamePlayer({ game }: { game: Game }) {
           <button className="btn yellow" onClick={() => setPaused((p) => !p)}>
             {paused ? "REANUDAR" : "PAUSA"}
           </button>
-          <button className="btn magenta" onClick={() => setOver(true)}>
+          <button className="btn magenta" onClick={handleEnd}>
             FIN
           </button>
           <Link href={`/juegos/${game.id}`} className="btn ghost">
@@ -84,13 +98,29 @@ export function GamePlayer({ game }: { game: Game }) {
 
       <div className="crt">
         <div className="crt-screen">
-          <div className="game-arena">
-            <div className="grid-floor"></div>
-            <div className="enemy e1"></div>
-            <div className="enemy e2"></div>
-            <div className="enemy e3"></div>
-            <div className="player-ship"></div>
-          </div>
+          {real ? (
+            <AsteroidsCanvas
+              handle={engineRef}
+              paused={paused || over}
+              onStats={(s) => {
+                setScore(s.score);
+                setLives(s.lives);
+                setLevel(s.level);
+              }}
+              onGameOver={(finalScore) => {
+                setScore(finalScore);
+                setOver(true);
+              }}
+            />
+          ) : (
+            <div className="game-arena">
+              <div className="grid-floor"></div>
+              <div className="enemy e1"></div>
+              <div className="enemy e2"></div>
+              <div className="enemy e3"></div>
+              <div className="player-ship"></div>
+            </div>
+          )}
           {paused && (
             <div
               className="crt-content"
